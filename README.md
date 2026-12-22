@@ -1,50 +1,48 @@
-# ريسبون — موقع نادي البلايستيشن
+# Respawn
 
-**الموقع المنشور:** https://mohamedkhld-dev.github.io/respawn/
+PlayStation lounge website and booking flow for a gaming lounge in Hurghada, Egypt.
 
-ملف واحد: `respawn.html` (ونسخة منه باسم `index.html` عشان ترفعها على GitHub Pages أو أي هوستنج على طول).
+Live site: https://mohamedkhld-dev.github.io/respawn/
 
-## تشغيله
+## What it is
 
-افتح `index.html` في أي متصفح. مفيش سيرفر ولا مكتبات خارجية ولا إنترنت مطلوب — الخطوط والأيقونات كلها من المتصفح نفسه.
+A single-page site for a PlayStation lounge. Visitors see the rooms and hourly
+prices, check the game library and the tournament schedule, and send a booking
+request. The interface is Arabic first, with an English toggle.
 
-للنشر: ارفع `index.html` في ريبو وشغّل Pages، أو ارفعه على أي هوستنج. الصفحات كلها جوه نفس الملف (`#/rooms` و`#/booking` وهكذا)، فمفيش ملفات تانية ترفعها.
+## Features
 
-## لوحة الإدارة
+- Bilingual Arabic / English UI, with the layout switching to RTL automatically
+- Rooms and hourly pricing: single, duo, and a four-controller room with a 65" screen
+- Session packages and a membership card
+- Tournaments: schedule, entry fee, prize, and player registration
+- Booking form that hands off to WhatsApp with a prefilled message and an order number
+- Admin panel for prices, packages, tournaments, games, contact details and incoming
+  bookings; edits are kept in the browser and can be exported as JSON
+- Responsive from 360px up
 
-- الرابط: `#/admin` (أو `/index.html#/admin`)
-- الكود الافتراضي: **1022** — غيّره من تبويب «الإعدادات».
-- بتعدّل: أسعار الغرف، الباقات، كارت العضوية، البطولات (إضافة/حذف/فتح وقفل التسجيل)، الألعاب، رقم الواتساب، التليفون، العنوان، المواعيد، وكود الدخول.
-- تبويب «الحجوزات» بيجمع كل طلبات الحجز وتسجيلات البطولات اللي اتبعتت من الموقع على الجهاز ده، مع زرار تأكيد وزرار واتساب.
-- «نزّل نسخة» بيحفظ كل التعديلات في ملف JSON.
+## Tech
 
-**مهم:** التعديلات بتتحفظ في متصفح الجهاز اللي عدّلت عليه (localStorage)، وبتظهر على نفس الجهاز بس. الزوار على أجهزة تانية بيشوفوا القيم المكتوبة جوه الملف. لما الأرقام النهائية تثبت، بنكتبها في الملف نفسه وتظهر للكل.
+Plain HTML, CSS and JavaScript in one file (`index.html`). No build step, no
+framework, no external requests: fonts and icons come from the browser, so the
+site also works offline.
 
-## القيم المفترضة (محتاجة تأكيد)
+Hash routing keeps every page inside that one file (`#/rooms`, `#/booking`,
+`#/admin`).
 
-كل الأرقام دي مؤقتة ومظبوطة على السوق، وبتتغير من لوحة الإدارة أو من الملف:
+## Run locally
 
-| البند | القيمة المفترضة |
-|---|---|
-| العنوان | شارع النصر، الدهار — قبل ميدان الدهار، الغردقة |
-| الوصف | على دقيقتين من ميدان الدهار، ناحية البحر، بعد الصيدلية وفوق محل موبايلات |
-| التليفون / واتساب | 0109 901 4470 (رقمه الشخصي) |
-| المواعيد | السبت–الخميس 12 الظهر – 2 بعد نص الليل، الجمعة 2 العصر – 3 بعد نص الليل |
-| سعر الساعة | فردي 60، ديو 100، غرفة الكورة 180 جنيه |
-| الباقات | ساعتين 110، 3 ساعات 150، السهرة (5 ساعات) 220 جنيه |
-| كارت العضوية | 600 جنيه = 12 ساعة + أولوية حجز + خصم 10% على البطولات، 6 شهور |
-| المحطات | 6 محطات: 3 فردي، 2 ديو، وغرفة كورة بأربع دراعات على شاشة 65 |
-| النت | كابل 200 ميجا |
-| السن | من 10 سنين، وأقل من 14 لازم معاه حد كبير |
-| الحجز | الغرفة محفوظة ربع ساعة، الإلغاء قبل ساعتين من غير حساب |
-| بطولة FC 26 | الجمعة 26 ديسمبر 2026، 8 بالليل، دخول 100، 16 لاعب، جايزة 1,500 |
-| بطولة Tekken 8 | السبت 9 يناير 2027، 9 بالليل، دخول 75، 12 لاعب، جايزة 800 + عضوية |
-| العروض | طلبة 20% قبل 5 العصر (سبت–خميس)، باقة الشلة 250 لأربعة 3 ساعات + 4 مشروبات |
-| الألعاب | 10 ألعاب (FC 26، Tekken 8، Black Ops 7، GTA V، Elden Ring، MK1، WWE 2K25، It Takes Two، Rocket League، Spider-Man 2) |
+Open `index.html` in a browser. That is the whole setup.
 
-## حاجات مقصودة في التصميم
+## Deploy
 
-- عربي أولًا مع زرار تبديل إنجليزي في الهيدر، والاتجاه بيتقلب لوحده.
-- مفيش بانر تجريبي ولا شارة DEMO ولا سطر إصدار في الفوتر.
-- الحجز بيفتح واتساب برسالة جاهزة فيها كل التفاصيل ورقم طلب.
-- الصفحة شغالة على الموبايل من 360 بكسل وطالع.
+Push the file and enable GitHub Pages, or upload `index.html` to any static host.
+
+## Admin panel
+
+Open `#/admin` and sign in with the passcode. Set your own passcode from the
+Settings tab before publishing.
+
+## Notes
+
+The owner's operating notes are in Arabic: [docs/notes-ar.md](docs/notes-ar.md).
